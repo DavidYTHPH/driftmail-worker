@@ -21,7 +21,7 @@ ALLOWED_DOMAINS = "ucrime.lol,vollzette.nl"
 [[d1_databases]]
 binding = "DB"
 database_name = "driftmail-persistent"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "918977b4-ddea-44d1-a09e-8d2914c79a8c"
 
 # `wrangler r2 bucket create driftmail-persistent-attachments`
 [[r2_buckets]]
