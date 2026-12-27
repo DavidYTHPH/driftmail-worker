@@ -1,0 +1,32 @@
+# Deliberately a different name from the existing "driftmail" worker — that one
+# backs tempmail.vollzette.com and must keep running untouched. This deploys as
+# a brand-new, separate worker with no routes of its own, so it can't collide
+# with tempmail's existing Workers Route or its Email Routing catch-all.
+name = "driftmail-persistent"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# vollzette.com is deliberately left out. Its Email Routing catch-all already
+# points at the old "driftmail" worker for tempmail — a zone can only have one
+# catch-all, so adding this domain here would steal tempmail's mail. ucrime.lol
+# and vollzette.nl have no existing Email Routing, so they're free to use.
+# (See the bottom of README.md if you want vollzette.com addresses too later —
+# it's possible without touching tempmail, just needs one more piece.)
+[vars]
+ALLOWED_DOMAINS = "ucrime.lol,vollzette.nl"
+
+# `wrangler d1 create driftmail-persistent` prints the database_id to put here.
+# Named distinctly from anything the old worker might already use.
+[[d1_databases]]
+binding = "DB"
+database_name = "driftmail-persistent"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# `wrangler r2 bucket create driftmail-persistent-attachments`
+[[r2_buckets]]
+binding = "ATTACHMENTS"
+bucket_name = "driftmail-persistent-attachments"
+
+# Set with: wrangler secret put JWT_SECRET
+# (generate one with: openssl rand -hex 32)
